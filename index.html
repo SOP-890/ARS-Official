@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:dark;--gold:#d7b56d;--gold2:#f2d99c;--bg:#090909;--panel:#141414;--muted:#a7a19a}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#3a2b13 0%,#15110b 28%,var(--bg) 65%);color:#f6f1e8;font-family:Arial,Helvetica,sans-serif;display:flex;justify-content:center;padding:34px 16px}
-main{width:min(100%,520px);text-align:center}.eyebrow{letter-spacing:.42em;color:var(--gold);font-size:11px;margin:10px 0 20px}.brand{font-family:Georgia,serif;font-size:clamp(64px,17vw,100px);letter-spacing:.13em;line-height:1;margin-left:.13em;color:var(--gold2);text-shadow:0 3px 28px #b18a3b33}.tag{font-family:Georgia,serif;font-size:17px;letter-spacing:.27em;margin:18px 0 9px}.sub{color:var(--muted);font-size:12px;letter-spacing:.12em;margin:0 0 30px}.links{display:grid;gap:12px;margin:0 auto 27px}.link{display:block;text-decoration:none;color:#f7f0e3;border:1px solid #8e713d;background:linear-gradient(110deg,#17130d,#211a10);padding:17px 20px;border-radius:9px;font-size:13px;letter-spacing:.16em;transition:.2s}.link:hover{border-color:var(--gold2);background:#2b2112;transform:translateY(-1px)}.link strong{color:var(--gold2);font-weight:600}.qrbox{background:#f8f6f0;color:#17130d;border-radius:12px;padding:18px 18px 15px;width:230px;margin:0 auto 18px;box-shadow:0 15px 50px #0008}.qrbox img{width:190px;height:190px;display:block;margin:auto}.qrtitle{font-family:Georgia,serif;font-size:15px;letter-spacing:.14em;margin:2px 0 12px}.qrhint{font-size:10px;color:#6e665a;letter-spacing:.08em;margin-top:10px}.download{border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:7px;padding:11px 17px;letter-spacing:.12em;font-size:11px;cursor:pointer}.foot{margin:29px 0 5px;color:#756e62;font-size:10px;letter-spacing:.18em}
+main{width:min(100%,520px);text-align:center}.eyebrow{letter-spacing:.42em;color:var(--gold);font-size:11px;margin:10px 0 20px}.brand{font-family:Georgia,serif;font-size:clamp(64px,17vw,100px);letter-spacing:.13em;line-height:1;margin-left:.13em;color:var(--gold2);text-shadow:0 3px 28px #b18a3b33}.tag{font-family:Georgia,serif;font-size:17px;letter-spacing:.27em;margin:18px 0 9px}.sub{color:var(--muted);font-size:12px;letter-spacing:.12em;margin:0 0 30px}.links{display:grid;gap:12px;margin:0 auto 27px}.link{display:block;text-decoration:none;color:#f7f0e3;border:1px solid #8e713d;background:linear-gradient(110deg,#17130d,#211a10);padding:17px 20px;border-radius:9px;font-size:13px;letter-spacing:.16em;transition:.2s}.link:hover{border-color:var(--gold2);background:#2b2112;transform:translateY(-1px)}.link strong{color:var(--gold2);font-weight:600}.foot{margin:29px 0 5px;color:#756e62;font-size:10px;letter-spacing:.18em}
 </style>
 </head>
 <body><main>
@@ -23,19 +23,9 @@ main{width:min(100%,520px);text-align:center}.eyebrow{letter-spacing:.42em;color
 <a class="link" href="https://www.tiktok.com/@ars86143?_r=1&_t=ZS-9CdkBbGVXMI" target="_blank" rel="noopener"><strong>TIKTOK</strong> &nbsp; / &nbsp; @ARS86143</a>
 <a class="link" href="https://wa.me/8801815000400" target="_blank" rel="noopener"><strong>WHATSAPP</strong> &nbsp; / &nbsp; +880 1815-000400</a>
 </nav>
-<section class="qrbox">
-<div class="qrtitle">SCAN TO CONNECT</div>
-<img id="qr" alt="QR code for the official ARS website">
-<div class="qrhint">SCAN WITH YOUR PHONE CAMERA</div>
-</section>
-<button class="download" id="download">DOWNLOAD QR CODE · PNG</button>
 <div class="foot">© <span id="year"></span> ARS · BEYOND LUXURY</div>
 </main>
 <script>
-const pageUrl='https://sop-890.github.io/ARS-Official/';
-const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=900x900&format=png&margin=18&data='+encodeURIComponent(pageUrl);
-document.getElementById('qr').src=qrUrl;
-document.getElementById('download').addEventListener('click',()=>{const a=document.createElement('a');a.href=qrUrl;a.download='ARS-Official-QR.png';a.target='_blank';document.body.appendChild(a);a.click();a.remove()});
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body></html>
