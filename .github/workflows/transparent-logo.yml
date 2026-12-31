@@ -1,0 +1,43 @@
+name: Make ARS logo transparent
+on:
+  push:
+    paths:
+      - "ARS_logo_shortcut.png"
+      - ".github/workflows/transparent-logo.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  transparent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Remove white background without cropping
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          import numpy as np
+          src = Image.open("ARS_logo_shortcut.png").convert("RGBA")
+          a = np.array(src).astype(np.uint8)
+          rgb = a[:, :, :3].astype(np.int16)
+          # Remove near-white background; preserve antialiased edges smoothly.
+          whiteness = rgb.min(axis=2)
+          spread = rgb.max(axis=2) - whiteness
+          bg = np.clip((255 - whiteness) / 30.0, 0, 1)
+          neutral = np.clip((18 - spread) / 18.0, 0, 1)
+          transparency = np.maximum(0, 1 - bg * neutral)
+          a[:, :, 3] = np.minimum(a[:, :, 3], np.round(transparency * 255).astype(np.uint8))
+          Image.fromarray(a, "RGBA").save("ARS_logo_shortcut_transparent.png", optimize=True)
+          print("Saved full-canvas transparent PNG:", src.size)
+          PY
+      - name: Commit transparent logo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ARS_logo_shortcut_transparent.png
+          git commit -m "Add transparent ARS shortcut logo" || echo "No changes to commit"
+          git push
