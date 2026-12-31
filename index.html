@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
-<link id="ars-favicon" rel="icon" type="image/png" href="ARS_logo_HD_transparent.png">
+<link rel="icon" type="image/svg+xml" href="ars-shortcut.svg?v=2">
 <link rel="apple-touch-icon" href="ARS_logo_HD_transparent.png">
 <meta name="description" content="ARS — Beyond Luxury. Connect with the official ARS brand.">
 <title>ARS | Beyond Luxury</title>
@@ -31,34 +31,4 @@ main{width:min(100%,520px);text-align:center}.eyebrow{letter-spacing:.42em;color
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 
-<script>
-(function(){
-  const source = new Image();
-  source.src = 'ARS_logo_HD_transparent.png';
-  source.onload = function(){
-    const scan = document.createElement('canvas');
-    scan.width = source.naturalWidth;
-    scan.height = source.naturalHeight;
-    const scanCtx = scan.getContext('2d', {willReadFrequently:true});
-    scanCtx.drawImage(source, 0, 0);
-    const pixels = scanCtx.getImageData(0, 0, scan.width, scan.height).data;
-    let left=scan.width, top=scan.height, right=-1, bottom=-1;
-    for(let y=0;y<scan.height;y++){
-      for(let x=0;x<scan.width;x++){
-        if(pixels[(y*scan.width+x)*4+3] > 12){
-          if(x<left) left=x; if(x>right) right=x;
-          if(y<top) top=y; if(y>bottom) bottom=y;
-        }
-      }
-    }
-    if(right<left || bottom<top) return;
-    const w=right-left+1, h=bottom-top+1, side=Math.max(w,h), pad=Math.round(side*0.10);
-    const size=512, scale=(size-pad*2)/side;
-    const out=document.createElement('canvas'); out.width=size; out.height=size;
-    const ctx=out.getContext('2d');
-    const dw=w*scale, dh=h*scale;
-    ctx.drawImage(source,left,top,w,h,(size-dw)/2,(size-dh)/2,dw,dh);
-    document.getElementById('ars-favicon').href=out.toDataURL('image/png');
-  };
-})();
-</script>\n</body></html>
+\n</body></html>
