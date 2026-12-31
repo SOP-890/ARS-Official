@@ -1,3 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <image href="ARS_logo_HD_transparent.png" x="-460" y="-420" width="1432" height="1321" preserveAspectRatio="none"/>
+<defs><clipPath id="clip"><circle cx="256" cy="256" r="256"/></clipPath></defs>
+<circle cx="256" cy="256" r="256" fill="#f1e7e6"/>
+<g clip-path="url(#clip)">
+<image href="ARS_logo_HD_transparent.png" x="-768" y="-768" width="2048" height="2048" preserveAspectRatio="none"/>
+</g>
 </svg>
